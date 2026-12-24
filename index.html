@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokoku - Kasir & Penjualan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-layout">
+        <aside id="sidebar" class="sidebar">
+            <div>
+                <div class="brand">
+                    <div class="brand-logo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <path d="M3 9h18"></path>
+                            <path d="M7 9v2a2 2 0 0 0 4 0V9"></path>
+                            <path d="M13 9v2a2 2 0 0 0 4 0V9"></path>
+                            <polyline points="9 22 9 15 15 15 15 22"></polyline>
+                        </svg>
+                        <span>Tokoku</span>
+                    </div>
+                    <p class="brand-subtitle">Kasir & Penjualan</p>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <button type="button" class="nav-btn active" data-tab="all">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Semua Tampilan</span>
+                    </button>
+
+                    <div class="nav-label">Menu Utama</div>
+
+                    <button type="button" class="nav-btn" data-tab="dashboard">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span>
+                    </button>
+                    <button type="button" class="nav-btn" data-tab="produk">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>Produk</span>
+                    </button>
+                    <button type="button" class="nav-btn" data-tab="transaksi">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Transaksi</span>
+                    </button>
+                    <button type="button" class="nav-btn" data-tab="laporan">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <span>Laporan</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="storage-card">
+                    <button type="button" id="btn-reset-data" class="btn btn-outline btn-full btn-sm">
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA -->
+        <div class="main-wrapper">
+            <!-- HEADER ATAS -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" id="btn-toggle-sidebar" class="icon-btn" aria-label="Buka Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 id="header-title" class="page-title">Ringkasan Operasional Toko</h1>
+                </div>
+
+                <div class="admin-menu">
+                    <button type="button" id="btn-admin-menu" class="admin-btn">
+                        <span class="admin-avatar"><i class="fa-solid fa-user"></i></span>
+                        <span class="admin-name">Admin</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div id="admin-dropdown" class="dropdown-menu hidden">
+                        <div class="dropdown-header">
+                            <small>Masuk sebagai</small>
+                            <strong>Administrator Toko</strong>
+                        </div>
+                        <button type="button" id="btn-dropdown-produk" class="dropdown-item">
+                            <i class="fa-solid fa-boxes-stacked"></i> Kelola Stok
+                        </button>
+                        <button type="button" id="btn-dropdown-export" class="dropdown-item">
+                            <i class="fa-solid fa-file-excel"></i> Unduh Laporan
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+                <!-- 1. DASHBOARD -->
+                <section id="section-dashboard" class="app-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <span class="dot"></span>
+                            <h2>Dashboard</h2>
+                        </div>
+                        <div class="filter-inline">
+                            <label for="dashboard-month-filter">Filter Bulan:</label>
+                            <input type="month" id="dashboard-month-filter" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div>
+                                <p class="kpi-label">Total Penjualan</p>
+                                <h3 id="kpi-total-penjualan" class="kpi-value">Rp 0</h3>
+                                <p class="kpi-note note-green"><i class="fa-solid fa-arrow-trend-up"></i> Pendapatan kotor</p>
+                            </div>
+                            <div class="kpi-icon icon-green"><i class="fa-solid fa-wallet"></i></div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div>
+                                <p class="kpi-label">Total Transaksi</p>
+                                <h3 id="kpi-total-transaksi" class="kpi-value">0</h3>
+                                <p class="kpi-note note-indigo"><i class="fa-solid fa-receipt"></i> Nota berhasil dicatat</p>
+                            </div>
+                            <div class="kpi-icon icon-indigo"><i class="fa-solid fa-bag-shopping"></i></div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div>
+                                <p class="kpi-label">Produk Terjual</p>
+                                <h3 id="kpi-produk-terjual" class="kpi-value">0 <span>pcs</span></h3>
+                                <p class="kpi-note note-amber"><i class="fa-solid fa-cubes"></i> Total unit keluar</p>
+                            </div>
+                            <div class="kpi-icon icon-amber"><i class="fa-solid fa-box"></i></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. MANAJEMEN PRODUK -->
+                <section id="section-produk" class="app-section card">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <span class="dot"></span>
+                            <h2>Manajemen Produk</h2>
+                        </div>
+                        <div class="toolbar">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="search-product" placeholder="Cari nama produk...">
+                            </div>
+                            <button type="button" id="btn-add-product" class="btn btn-primary">
+                                <i class="fa-solid fa-plus"></i> Tambah Produk
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-center col-no">No</th>
+                                    <th>Nama Produk</th>
+                                    <th>Harga</th>
+                                    <th class="col-center">Stok</th>
+                                    <th class="col-center col-aksi">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 3. TRANSAKSI PENJUALAN -->
+                <section id="section-transaksi" class="app-section card">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <span class="dot"></span>
+                            <h2>Transaksi Penjualan</h2>
+                        </div>
+                    </div>
+
+                    <div class="form-panel">
+                        <h3 class="panel-subtitle">Form Input Transaksi</h3>
+                        <form id="transaction-form" class="trx-grid">
+                            <div class="form-group col-date">
+                                <label for="trx-date">Tanggal</label>
+                                <input type="date" id="trx-date" class="form-control" required>
+                            </div>
+                            <div class="form-group col-customer">
+                                <label for="trx-customer">Nama Pelanggan</label>
+                                <input type="text" id="trx-customer" class="form-control" placeholder="Contoh: Budi" required>
+                            </div>
+                            <div class="form-group col-product">
+                                <label for="trx-product">Produk <small>(dari data produk)</small></label>
+                                <select id="trx-product" class="form-control" required></select>
+                            </div>
+                            <div class="form-group col-qty">
+                                <label for="trx-qty">Jumlah</label>
+                                <input type="number" id="trx-qty" class="form-control text-center" min="1" value="1" required>
+                            </div>
+                            <div class="form-group col-total">
+                                <label for="trx-total-display">Total</label>
+                                <input type="text" id="trx-total-display" class="form-control readonly-input" value="Rp 0" readonly>
+                            </div>
+                            <div class="form-group col-submit">
+                                <button type="submit" class="btn btn-success btn-full" title="Simpan Transaksi">
+                                    <i class="fa-solid fa-check"></i>
+                                    <span class="mobile-only">Simpan</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="sub-block">
+                        <div class="section-header">
+                            <h3 class="history-title"><i class="fa-solid fa-clock-rotate-left"></i> History Transaksi</h3>
+                            <span id="trx-count-badge" class="badge">0 Transaksi</span>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Pelanggan</th>
+                                        <th>Produk</th>
+                                        <th class="col-center">Jumlah</th>
+                                        <th class="col-right">Total</th>
+                                        <th class="col-center col-sm-aksi">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transaction-history-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. LAPORAN PENJUALAN -->
+                <section id="section-laporan" class="app-section card">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <span class="dot"></span>
+                            <h2>Laporan Penjualan</h2>
+                        </div>
+
+                        <div class="toolbar no-print">
+                            <button type="button" id="btn-export-csv" class="btn btn-soft-green btn-sm">
+                                <i class="fa-solid fa-file-excel"></i> Export Excel
+                            </button>
+                            <button type="button" id="btn-print-pdf" class="btn btn-soft-red btn-sm">
+                                <i class="fa-solid fa-file-pdf"></i> Cetak PDF
+                            </button>
+
+                            <div class="report-filter-box">
+                                <select id="report-filter-type">
+                                    <option value="all">Semua Waktu</option>
+                                    <option value="month">Bulanan</option>
+                                    <option value="year">Tahunan</option>
+                                </select>
+                                <input type="month" id="report-month-val" class="hidden">
+                                <input type="number" id="report-year-val" class="hidden" min="2020" max="2035" value="2026">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-summary-grid">
+                        <div class="summary-card summary-indigo">
+                            <p>Total Omzet</p>
+                            <h3 id="report-total-omzet">Rp 0</h3>
+                        </div>
+                        <div class="summary-card summary-dark">
+                            <p>Jumlah Transaksi</p>
+                            <h3 id="report-total-trx">0 Transaksi</h3>
+                        </div>
+                    </div>
+
+                    <div class="sub-block">
+                        <h3 class="detail-title"><span class="dot-sm"></span> Detail Laporan</h3>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-center col-no">No</th>
+                                        <th>Nama Barang</th>
+                                        <th class="col-center">Jumlah</th>
+                                        <th class="col-right">Harga Satuan</th>
+                                        <th class="col-right">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="report-table-body"></tbody>
+                                <tfoot id="report-table-foot"></tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL TAMBAH / EDIT PRODUK -->
+    <div id="product-modal" class="modal hidden">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="modal-title">Tambah Produk Baru</h3>
+                <button type="button" id="btn-close-product-modal" class="icon-btn-sm">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="product-form" class="modal-body">
+                <input type="hidden" id="prod-id">
+                <div class="form-group">
+                    <label for="prod-name">Nama Produk</label>
+                    <input type="text" id="prod-name" class="form-control" placeholder="Contoh: Produk A" required>
+                </div>
+                <div class="form-group">
+                    <label for="prod-price">Harga (Rp)</label>
+                    <input type="number" id="prod-price" class="form-control" min="0" step="500" placeholder="50000" required>
+                </div>
+                <div class="form-group">
+                    <label for="prod-stock">Stok</label>
+                    <input type="number" id="prod-stock" class="form-control" min="0" placeholder="20" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="btn-cancel-product" class="btn btn-outline">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI HAPUS -->
+    <div id="delete-modal" class="modal hidden">
+        <div class="modal-dialog modal-sm text-center">
+            <div class="delete-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h3>Konfirmasi Hapus</h3>
+            <p id="delete-modal-text" class="delete-desc">Apakah Anda yakin ingin menghapus data ini?</p>
+            <div class="modal-actions">
+                <button type="button" id="btn-cancel-delete" class="btn btn-outline btn-full">Batal</button>
+                <button type="button" id="btn-confirm-delete" class="btn btn-danger btn-full">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menghubungkan ke file JavaScript terpisah -->
+    <script src="app.js"></script>
+</body>
+</html>
